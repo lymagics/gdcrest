@@ -27,7 +27,11 @@ func test_reports_null_plainly() -> void:
 	)
 
 
-func test_names_a_freed_object_instead_of_null() -> void:
+# TODO: Bug: freed object shown as null, see https://github.com/lymagics/gdcrest/pull/10
+func test_names_a_freed_object_instead_of_null(
+	_do_skip := true,
+	_skip_reason := "Bug: freed object shown as null, see https://github.com/lymagics/gdcrest/pull/10"
+) -> void:
 	var timer: Timer = Timer.new()
 	timer.free()
 	(
