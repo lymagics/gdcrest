@@ -25,3 +25,13 @@ func test_reports_null_plainly() -> void:
 		. override_failure_message("Misfit must report null without a type")
 		. is_equal("was null")
 	)
+
+
+func test_names_a_freed_object_instead_of_null() -> void:
+	var timer: Timer = Timer.new()
+	timer.free()
+	(
+		assert_str(str(Misfit.new(timer)))
+		. override_failure_message("Misfit must say an object was freed, not that it was null")
+		. contains("freed Object")
+	)
