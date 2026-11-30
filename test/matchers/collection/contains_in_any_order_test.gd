@@ -65,3 +65,19 @@ func test_reports_a_missing_item() -> void:
 		. override_failure_message("ContainsInAnyOrder must report an item that never came")
 		. is_equal('"idle" was missing')
 	)
+
+
+# TODO: Bug: greedy item pairing, see https://github.com/lymagics/gdcrest/pull/8
+func test_matches_when_a_broad_matcher_comes_before_an_exact_item(
+	_do_skip := true,
+	_skip_reason := "Bug: greedy item pairing, see https://github.com/lymagics/gdcrest/pull/8"
+) -> void:
+	(
+		assert_bool(
+			ContainsInAnyOrder.new([StartsWith.new("ro"), "roll"]).matches(["roll", "rope"])
+		)
+		. override_failure_message(
+			"ContainsInAnyOrder must pair items so that every item finds a matcher"
+		)
+		. is_true()
+	)
