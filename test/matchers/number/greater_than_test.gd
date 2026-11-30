@@ -63,3 +63,11 @@ func test_reports_the_type_of_a_bool() -> void:
 		. override_failure_message("GreaterThan must name the type of a bool")
 		. is_equal("was a bool: false")
 	)
+
+
+func test_accepts_the_largest_int_above_its_neighbour() -> void:
+	(
+		assert_bool(GreaterThan.new(9223372036854775806).matches(9223372036854775807))
+		. override_failure_message("GreaterThan must compare large ints exactly, not as floats")
+		. is_true()
+	)
