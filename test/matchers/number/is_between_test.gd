@@ -71,3 +71,11 @@ func test_reports_a_value_above_the_range() -> void:
 		. override_failure_message("IsBetween must say a value rose above the high end")
 		. is_equal("was 30, above 2.0")
 	)
+
+
+func test_rejects_a_large_int_just_below_the_range() -> void:
+	(
+		assert_bool(IsBetween.new(9007199254740993, 9007199254740995).matches(9007199254740992))
+		. override_failure_message("IsBetween must compare large ints exactly, not as floats")
+		. is_false()
+	)
