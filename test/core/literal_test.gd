@@ -173,3 +173,17 @@ func test_marks_the_cut_in_the_middle_of_long_text() -> void:
 		. override_failure_message("Literal must mark the middle of a cut text with an ellipsis")
 		. contains("aaa...bbb")
 	)
+
+
+# TODO: Bug: vectors print rounded, see https://github.com/lymagics/gdcrest/pull/12
+func test_renders_vector_components_apart_from_their_rounded_neighbours(
+	_do_skip := true,
+	_skip_reason := "Bug: vectors print rounded, see https://github.com/lymagics/gdcrest/pull/12"
+) -> void:
+	(
+		assert_str(str(Literal.new(Vector2(0.1000001, -7.5))))
+		. override_failure_message(
+			"Literal must not round a vector so far that it reads like a different vector"
+		)
+		. is_not_equal("(0.1, -7.5)")
+	)
