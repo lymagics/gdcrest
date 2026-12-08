@@ -65,13 +65,17 @@ func test_reports_the_type_of_a_bool() -> void:
 	)
 
 
-# TODO: Bug: large ints as floats, see https://github.com/lymagics/gdcrest/pull/9
-func test_accepts_the_largest_int_above_its_neighbour(
-	_do_skip := true,
-	_skip_reason := "Bug: large ints as floats, see https://github.com/lymagics/gdcrest/pull/9"
-) -> void:
+func test_accepts_the_largest_int_above_its_neighbour() -> void:
 	(
 		assert_bool(GreaterThan.new(9223372036854775806).matches(9223372036854775807))
 		. override_failure_message("GreaterThan must compare large ints exactly, not as floats")
 		. is_true()
+	)
+
+
+func test_describes_an_int_bound_without_a_fraction() -> void:
+	(
+		assert_str(GreaterThan.new(7).description())
+		. override_failure_message("GreaterThan must print an int bound as an int, without .0")
+		. is_equal("a number greater than 7")
 	)

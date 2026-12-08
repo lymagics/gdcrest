@@ -55,3 +55,19 @@ func test_reports_the_actual_number() -> void:
 		. override_failure_message("LessThan must report the number it got")
 		. is_equal("was 12")
 	)
+
+
+func test_matches_the_smallest_int_below_its_neighbour() -> void:
+	(
+		assert_bool(LessThan.new(-9223372036854775807).matches(-9223372036854775808))
+		. override_failure_message("LessThan must compare large ints exactly, not as floats")
+		. is_true()
+	)
+
+
+func test_describes_an_int_bound_without_a_fraction() -> void:
+	(
+		assert_str(LessThan.new(-64).description())
+		. override_failure_message("LessThan must print an int bound as an int, without .0")
+		. is_equal("a number less than -64")
+	)

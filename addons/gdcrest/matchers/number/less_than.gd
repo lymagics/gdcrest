@@ -4,15 +4,15 @@ extends Matcher
 const Literal := preload("res://addons/gdcrest/core/literal.gd")
 const Misfit := preload("res://addons/gdcrest/core/misfit.gd")
 
-var _bound: float
+var _bound: Variant
 
 
-func _init(bound: float) -> void:
+func _init(bound: Variant) -> void:
 	_bound = bound
 
 
 func matches(actual: Variant) -> bool:
-	return typeof(actual) in [TYPE_INT, TYPE_FLOAT] and float(actual) < _bound
+	return typeof(actual) in [TYPE_INT, TYPE_FLOAT] and actual < _bound
 
 
 func description() -> String:

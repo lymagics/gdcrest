@@ -73,13 +73,25 @@ func test_reports_a_value_above_the_range() -> void:
 	)
 
 
-# TODO: Bug: large ints as floats, see https://github.com/lymagics/gdcrest/pull/9
-func test_rejects_a_large_int_just_below_the_range(
-	_do_skip := true,
-	_skip_reason := "Bug: large ints as floats, see https://github.com/lymagics/gdcrest/pull/9"
-) -> void:
+func test_rejects_a_large_int_just_below_the_range() -> void:
 	(
 		assert_bool(IsBetween.new(9007199254740993, 9007199254740995).matches(9007199254740992))
 		. override_failure_message("IsBetween must compare large ints exactly, not as floats")
 		. is_false()
+	)
+
+
+func test_describes_int_ends_without_a_fraction() -> void:
+	(
+		assert_str(IsBetween.new(-3, 12).description())
+		. override_failure_message("IsBetween must print int ends as ints, without .0")
+		. is_equal("a number from -3 to 12")
+	)
+
+
+func test_reports_an_int_above_an_int_range_without_a_fraction() -> void:
+	(
+		assert_str(IsBetween.new(100, 200).mismatch(201))
+		. override_failure_message("IsBetween must name the int end a value rose above, without .0")
+		. is_equal("was 201, above 200")
 	)
