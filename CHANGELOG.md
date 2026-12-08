@@ -16,6 +16,8 @@ All notable changes to gdcrest are listed here. The format follows
 - Failure messages print vectors, colors, quaternions, rects, planes, AABBs, bases, transforms
   and projections with every digit of each component, the way floats already print, so two close
   values no longer read the same.
+- Failure messages name a freed object as `a freed Object` instead of saying `was null`, in
+  `IsInstanceOf` and in every matcher that reports a value of the wrong type.
 
 ## [0.0.1]
 

@@ -11,7 +11,9 @@ func _init(value: Variant) -> void:
 
 
 func _to_string() -> String:
-	return "was null" if _value == null else "was %s: %s" % [_typed(), Literal.new(_value)]
+	return (
+		"was null" if typeof(_value) == TYPE_NIL else "was %s: %s" % [_typed(), Literal.new(_value)]
+	)
 
 
 func _typed() -> String:

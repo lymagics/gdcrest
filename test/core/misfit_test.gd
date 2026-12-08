@@ -35,3 +35,13 @@ func test_names_a_freed_object_instead_of_null() -> void:
 		. override_failure_message("Misfit must say an object was freed, not that it was null")
 		. contains("freed Object")
 	)
+
+
+func test_puts_an_article_before_a_freed_object() -> void:
+	var thing: Object = Object.new()
+	thing.free()
+	(
+		assert_str(str(Misfit.new(thing)))
+		. override_failure_message("Misfit must name a freed object with an article, like a type")
+		. starts_with("was a freed Object: ")
+	)

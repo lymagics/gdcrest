@@ -20,7 +20,7 @@ func description() -> String:
 
 func mismatch(actual: Variant) -> String:
 	var kind: String = str(Kind.new(actual))
-	return "was null" if actual == null else "was %s %s" % [_article(kind), kind]
+	return "was null" if typeof(actual) == TYPE_NIL else "was %s %s" % [_article(kind), kind]
 
 
 func _valid() -> bool:
