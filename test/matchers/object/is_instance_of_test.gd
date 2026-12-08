@@ -87,3 +87,21 @@ func test_reports_an_int_with_its_article() -> void:
 		. override_failure_message("IsInstanceOf must use the article an before int")
 		. is_equal("was an int")
 	)
+
+
+func test_reports_a_freed_object_as_freed() -> void:
+	var node: Node3D = Node3D.new()
+	node.free()
+	(
+		assert_str(IsInstanceOf.new(FakeCircle).mismatch(node))
+		. override_failure_message("IsInstanceOf must say the object it got was freed, not null")
+		. is_equal("was a freed Object")
+	)
+
+
+func test_reports_null_as_null() -> void:
+	(
+		assert_str(IsInstanceOf.new(Matcher).mismatch(null))
+		. override_failure_message("IsInstanceOf must report real null as null")
+		. is_equal("was null")
+	)
