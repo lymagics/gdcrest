@@ -175,11 +175,7 @@ func test_marks_the_cut_in_the_middle_of_long_text() -> void:
 	)
 
 
-# TODO: Bug: vectors print rounded, see https://github.com/lymagics/gdcrest/pull/18
-func test_renders_vector_components_apart_from_their_rounded_neighbours(
-	_do_skip := true,
-	_skip_reason := "Bug: vectors print rounded, see https://github.com/lymagics/gdcrest/pull/18"
-) -> void:
+func test_renders_vector_components_apart_from_their_rounded_neighbours() -> void:
 	(
 		assert_str(str(Literal.new(Vector2(0.1000001, -7.5))))
 		. override_failure_message(
