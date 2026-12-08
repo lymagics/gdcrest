@@ -10,6 +10,9 @@ All notable changes to gdcrest are listed here. The format follows
 
 - `GreaterThan`, `LessThan`, `IsBetween` and `IsCloseTo` compare two ints exactly instead of
   as floats, so ints above 2^53 no longer look equal. Int bounds print without a `.0`.
+- `ContainsInAnyOrder` searches for a full pairing of items and matchers instead of giving each
+  item to the first matcher that accepts it, so a broad matcher listed before a narrow one no
+  longer rejects a valid list. Its mismatch names an item or matcher that is really left over.
 
 ## [0.0.1]
 

@@ -16,8 +16,8 @@ func _init(items: Array) -> void:
 func matches(actual: Variant) -> bool:
 	return (
 		Items.new(actual).sequential()
-		and _strangers(Items.new(actual).array()).is_empty()
-		and _pending(Items.new(actual).array()).is_empty()
+		and Items.new(actual).array().size() == _items.size()
+		and not _owners(Items.new(actual).array()).has(-1)
 	)
 
 
@@ -37,37 +37,52 @@ func mismatch(actual: Variant) -> String:
 
 
 func _difference(list: Array) -> String:
-	var strangers: Array = _strangers(list)
-	var pending: Array[Matcher] = _pending(list)
+	var owners: Array[int] = _owners(list)
+	var strangers: Array = range(list.size()).filter(
+		func(item: int) -> bool: return not owners.has(item)
+	)
+	var pending: Array = range(_items.size()).filter(
+		func(index: int) -> bool: return owners[index] == -1
+	)
 	return (
-		"%s was not expected" % Literal.new(strangers[0])
+		"%s was not expected" % Literal.new(list[strangers[0]])
 		if not strangers.is_empty()
-		else "%s was missing" % pending[0].description() if not pending.is_empty() else "matched"
+		else (
+			"%s was missing" % Expectation.new(_items[pending[0]]).description()
+			if not pending.is_empty()
+			else "matched"
+		)
 	)
 
 
-func _pending(list: Array) -> Array[Matcher]:
-	var pending: Array[Matcher] = _expectations()
-	for item: Variant in list:
-		_claimed(pending, item)
-	return pending
+func _owners(list: Array) -> Array[int]:
+	var fits: Array = _fits(list)
+	var owners: Array[int] = []
+	owners.resize(_items.size())
+	owners.fill(-1)
+	for item: int in list.size():
+		var visited: Array[bool] = []
+		visited.resize(_items.size())
+		_paired(item, fits, owners, visited)
+	return owners
 
 
-func _strangers(list: Array) -> Array:
-	var pending: Array[Matcher] = _expectations()
-	return list.filter(func(item: Variant) -> bool: return not _claimed(pending, item))
+func _paired(item: int, fits: Array, owners: Array[int], visited: Array[bool]) -> bool:
+	var found: bool = false
+	for index: int in _items.size():
+		if not found and not visited[index] and fits[item][index]:
+			visited[index] = true
+			found = owners[index] == -1 or _paired(owners[index], fits, owners, visited)
+			if found:
+				owners[index] = item
+	return found
 
 
-func _claimed(pending: Array[Matcher], item: Variant) -> bool:
-	var index: int = pending.find_custom(
-		func(matcher: Matcher) -> bool: return matcher.matches(item)
+func _fits(list: Array) -> Array:
+	var expectations: Array = _items.map(
+		func(item: Variant) -> Matcher: return Expectation.new(item)
 	)
-	if index != -1:
-		pending.remove_at(index)
-	return index != -1
-
-
-func _expectations() -> Array[Matcher]:
-	var expectations: Array[Matcher] = []
-	expectations.assign(_items.map(func(item: Variant) -> Matcher: return Expectation.new(item)))
-	return expectations
+	return list.map(
+		func(item: Variant) -> Array:
+			return expectations.map(func(matcher: Matcher) -> bool: return matcher.matches(item))
+	)

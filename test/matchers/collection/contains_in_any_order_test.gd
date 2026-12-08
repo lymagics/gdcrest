@@ -77,3 +77,15 @@ func test_matches_when_a_broad_matcher_comes_before_an_exact_item() -> void:
 		)
 		. is_true()
 	)
+
+
+func test_reports_the_item_that_no_pairing_can_place() -> void:
+	(
+		assert_str(
+			ContainsInAnyOrder.new([EndsWith.new("ow"), "glow"]).mismatch(["glow", "snow", "mist"])
+		)
+		. override_failure_message(
+			"ContainsInAnyOrder must report an item left over by the best pairing"
+		)
+		. is_equal('"mist" was not expected')
+	)
