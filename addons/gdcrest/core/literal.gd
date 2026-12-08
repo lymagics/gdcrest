@@ -37,6 +37,18 @@ func _text() -> String:
 		TYPE_FLOAT: _decimal,
 		TYPE_DICTIONARY: _dictionary,
 		TYPE_OBJECT: _object,
+		TYPE_VECTOR2: _tuple,
+		TYPE_VECTOR3: _tuple,
+		TYPE_VECTOR4: _tuple,
+		TYPE_QUATERNION: _tuple,
+		TYPE_COLOR: _tuple,
+		TYPE_RECT2: _framed,
+		TYPE_AABB: _framed,
+		TYPE_PLANE: _framed,
+		TYPE_BASIS: _framed,
+		TYPE_TRANSFORM2D: _framed,
+		TYPE_TRANSFORM3D: _framed,
+		TYPE_PROJECTION: _framed,
 	}
 	var renderer: Callable = _list if kind in lists else renderers.get(kind, _plain)
 	return renderer.call()
@@ -72,6 +84,49 @@ func _decimal() -> String:
 		if is_nan(number)
 		else ("INF" if number > 0.0 else "-INF") if is_inf(number) else signed
 	)
+
+
+func _tuple() -> String:
+	var sizes: Dictionary[int, int] = {
+		TYPE_VECTOR2: 2,
+		TYPE_VECTOR3: 3,
+		TYPE_VECTOR4: 4,
+		TYPE_QUATERNION: 4,
+		TYPE_COLOR: 4,
+	}
+	var parts: Array = range(sizes[typeof(_value)]).map(
+		func(index: int) -> String: return _rendered(_value[index])
+	)
+	return "(" + ", ".join(PackedStringArray(parts)) + ")"
+
+
+func _framed() -> String:
+	var frames: Dictionary[int, Callable] = {
+		TYPE_RECT2: func(rect: Rect2) -> Dictionary: return {"P": rect.position, "S": rect.size},
+		TYPE_AABB: func(box: AABB) -> Dictionary: return {"P": box.position, "S": box.size},
+		TYPE_PLANE: func(plane: Plane) -> Dictionary: return {"N": plane.normal, "D": plane.d},
+		TYPE_BASIS:
+		func(basis: Basis) -> Dictionary: return {"X": basis.x, "Y": basis.y, "Z": basis.z},
+		TYPE_TRANSFORM2D:
+		func(transform: Transform2D) -> Dictionary:
+			return {"X": transform.x, "Y": transform.y, "O": transform.origin},
+		TYPE_TRANSFORM3D:
+		func(transform: Transform3D) -> Dictionary:
+			return {
+				"X": transform.basis.x,
+				"Y": transform.basis.y,
+				"Z": transform.basis.z,
+				"O": transform.origin,
+			},
+		TYPE_PROJECTION:
+		func(projection: Projection) -> Dictionary:
+			return {"X": projection.x, "Y": projection.y, "Z": projection.z, "W": projection.w},
+	}
+	var parts: Dictionary = frames[typeof(_value)].call(_value)
+	var pairs: Array = parts.keys().map(
+		func(label: String) -> String: return label + ": " + _rendered(parts[label])
+	)
+	return "[" + ", ".join(PackedStringArray(pairs)) + "]"
 
 
 func _list() -> String:

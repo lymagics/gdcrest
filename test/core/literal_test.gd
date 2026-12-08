@@ -183,3 +183,76 @@ func test_renders_vector_components_apart_from_their_rounded_neighbours() -> voi
 		)
 		. is_not_equal("(0.1, -7.5)")
 	)
+
+
+func test_renders_a_tiny_vector_component_without_rounding_it_to_zero() -> void:
+	(
+		assert_str(str(Literal.new([Vector3(-3.25, 1e-9, 64.0)])))
+		. override_failure_message("Literal must keep a tiny vector component inside a list")
+		. is_equal("[(-3.25, 1.0e-09, 64.0)]")
+	)
+
+
+func test_renders_every_digit_of_each_component_of_a_tuple(
+	value: Variant,
+	text: String,
+	_test_parameters := [
+		[Color(0.5000001, 0.0, 0.75, 0.125), "(0.5000001, 0.0, 0.75, 0.125)"],
+		[Quaternion(0, -0.7071068, 0, 0.7071068), "(0.0, -0.7071068, 0.0, 0.7071068)"],
+		[Vector4(1e6, -0.0, 2.0000002, -33), "(1000000.0, -0.0, 2.0000002, -33.0)"],
+	]
+) -> void:
+	(
+		assert_str(str(Literal.new(value)))
+		. override_failure_message("Literal must render each component with every digit")
+		. is_equal(text)
+	)
+
+
+func test_renders_every_digit_of_each_part_of_a_compound_value(
+	value: Variant,
+	text: String,
+	_test_parameters := [
+		[Rect2(0.2000001, -8, 16, 0.375), "[P: (0.2000001, -8.0), S: (16.0, 0.375)]"],
+		[
+			AABB(Vector3(-0.0078125, 5, 2), Vector3(1, 11, 0.6000001)),
+			"[P: (-0.0078125, 5.0, 2.0), S: (1.0, 11.0, 0.6000001)]",
+		],
+		[Plane(0, 0, -1, 1.0000001), "[N: (0.0, 0.0, -1.0), D: 1.0000001]"],
+		[
+			Basis(Vector3(0.7000001, 0, 0), Vector3(0, -3, 0), Vector3(0, 0, 1e-7)),
+			"[X: (0.7000001, 0.0, 0.0), Y: (0.0, -3.0, 0.0), Z: (0.0, 0.0, 1.0e-07)]",
+		],
+		[
+			Transform2D(Vector2(0.9000001, 0), Vector2(0, 2.5), Vector2(-640, 360)),
+			"[X: (0.9000001, 0.0), Y: (0.0, 2.5), O: (-640.0, 360.0)]",
+		],
+		[
+			Transform3D(
+				Basis(Vector3(0.3000001, 0, -2), Vector3(0, 9, 0), Vector3(0, 0, -0.5)),
+				Vector3(-17, 4096, 0.0625)
+			),
+			(
+				"[X: (0.3000001, 0.0, -2.0), Y: (0.0, 9.0, 0.0), Z: (0.0, 0.0, -0.5),"
+				+ " O: (-17.0, 4096.0, 0.0625)]"
+			),
+		],
+		[
+			Projection(
+				Vector4(1.0000001, 0, 0, 0),
+				Vector4(0, 7, 0, 0),
+				Vector4(0, 0, -1.25, -1),
+				Vector4(0, 0, -0.1, 0)
+			),
+			(
+				"[X: (1.0000001, 0.0, 0.0, 0.0), Y: (0.0, 7.0, 0.0, 0.0),"
+				+ " Z: (0.0, 0.0, -1.25, -1.0), W: (0.0, 0.0, -0.1, 0.0)]"
+			),
+		],
+	]
+) -> void:
+	(
+		assert_str(str(Literal.new(value)))
+		. override_failure_message("Literal must render each part with every digit")
+		. is_equal(text)
+	)

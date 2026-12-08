@@ -13,6 +13,9 @@ All notable changes to gdcrest are listed here. The format follows
 - `ContainsInAnyOrder` searches for a full pairing of items and matchers instead of giving each
   item to the first matcher that accepts it, so a broad matcher listed before a narrow one no
   longer rejects a valid list. Its mismatch names an item or matcher that is really left over.
+- Failure messages print vectors, colors, quaternions, rects, planes, AABBs, bases, transforms
+  and projections with every digit of each component, the way floats already print, so two close
+  values no longer read the same.
 
 ## [0.0.1]
 
