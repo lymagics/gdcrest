@@ -71,3 +71,35 @@ func test_reports_the_type_of_null() -> void:
 		. override_failure_message("IsCloseTo must report null as null")
 		. is_equal("was null")
 	)
+
+
+func test_rejects_a_large_int_next_to_the_expected_one() -> void:
+	(
+		assert_bool(IsCloseTo.new(4611686018427387905, 0).matches(4611686018427387904))
+		. override_failure_message("IsCloseTo must compare large ints exactly, not as floats")
+		. is_false()
+	)
+
+
+func test_rejects_the_smallest_int_far_from_the_largest() -> void:
+	(
+		assert_bool(IsCloseTo.new(9223372036854775807, 1).matches(-9223372036854775808))
+		. override_failure_message("IsCloseTo must not let the int distance overflow and wrap")
+		. is_false()
+	)
+
+
+func test_describes_int_delta_and_expected_value_without_a_fraction() -> void:
+	(
+		assert_str(IsCloseTo.new(40, 2).description())
+		. override_failure_message("IsCloseTo must print an int delta and expectation as ints")
+		. is_equal("a number within 2 of 40")
+	)
+
+
+func test_reports_an_int_distance_without_a_fraction() -> void:
+	(
+		assert_str(IsCloseTo.new(-70, 3).mismatch(-77))
+		. override_failure_message("IsCloseTo must report the distance between two ints as an int")
+		. is_equal("was -77, 7 away")
+	)

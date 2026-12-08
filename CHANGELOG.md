@@ -4,6 +4,13 @@ All notable changes to gdcrest are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `GreaterThan`, `LessThan`, `IsBetween` and `IsCloseTo` compare two ints exactly instead of
+  as floats, so ints above 2^53 no longer look equal. Int bounds print without a `.0`.
+
 ## [0.0.1]
 
 ### Added
